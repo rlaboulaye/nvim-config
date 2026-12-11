@@ -266,6 +266,19 @@ do
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
   })
+
+  -- Indent C/C++ with 2 spaces instead of tabs
+  vim.api.nvim_create_autocmd('FileType', {
+    desc = 'Use 2-space indentation for C/C++',
+    group = vim.api.nvim_create_augroup('c-indent', { clear = true }),
+    pattern = { 'c', 'cpp' },
+    callback = function()
+      vim.bo.expandtab = true
+      vim.bo.shiftwidth = 2
+      vim.bo.softtabstop = 2
+      vim.bo.tabstop = 2
+    end,
+  })
 end
 
 -- ============================================================
@@ -748,7 +761,7 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
+    clangd = {},
     -- gopls = {},
     -- pyright = {},
     ruff = {},
@@ -864,6 +877,7 @@ do
         lua = true,
         python = true,
         rust = true,
+        c = true,
         javascript = true,
         typescript = true,
       }
